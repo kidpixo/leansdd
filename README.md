@@ -1,6 +1,6 @@
 # Lean SDD - LSDD
 
-Lean Spec-Driven Development (LSSD) v2 : SDD with one [AGENTS.md](https://github.com/kidpixo/leansdd/blob/master/AGENTS.md).
+Lean Spec-Driven Development (LSSD) v3 : SDD with one [AGENTS.md](https://github.com/kidpixo/leansdd/blob/master/AGENTS.md).
 
 A context-bounded, decision-spec driven development workflow for LLM-assisted software development
 
@@ -255,6 +255,59 @@ A stale map is worse than none, so once enabled it is actively maintained: a
 `Last updated: date @ commit` stamp lets the agent detect drift on OPEN, **code wins** on any
 disagreement, structural changes update the map on CLOSE, and a map that can't be kept
 current gets deleted. The map is descriptive only; it never overrides a constraint or decision.
+
+---
+
+## Derived views (optional)
+
+LeanSDD artifacts can be enriched by **agent-generated views** over existing project
+information — a Change Review Brief for a phase, architectural observations layered onto the
+project map, distilled decision proposals. These are conveniences, not artifacts: a derived
+view is never a source of truth, never mandatory, and nothing in the contract depends on it.
+
+Three kinds of work stay separate whenever a view is generated:
+
+- **Mechanical collection** — scripts retrieve deterministic facts: file changes, commit
+  hashes, test results, stamp hashes.
+- **Agent interpretation** — the agent correlates artifacts, infers structure, and drafts
+  summaries, always distinguishing discovered facts, inferred interpretations, and open
+  questions.
+- **Human authority** — humans own intent, acceptance, and every decision that becomes
+  normative; agent output reaches `Proposed` status at most.
+
+A derived view names its inputs so a reviewer can trace it back to the files and decisions
+it was generated from. Detailed mechanics, where they exist, live in the optional skills
+under `.agents/skills/leansdd-*` — the framework itself does not require them.
+
+Phases in `02_ROADMAP.md` are the framework's only delivery concept: they are equivalent to
+milestones in external management systems (GitHub, GitLab, Jira), which may be mentioned as
+plain text where useful. The framework never parses, stores, or depends on external tool
+state, so forking a project or switching tools breaks nothing.
+
+---
+
+## References
+
+Background reading behind the derived-views approach. These are useful proposals, not
+practices LeanSDD adopts wholesale:
+
+- [If we stop reading the code, what do we read?](https://thenewstack.io/ai-agent-code-review/)
+  (Ankit Jain, The New Stack) — reviewing intent, acceptance criteria, and consequential
+  decisions instead of every line; directing human attention to meaningful change.
+- [Anthropic says Claude writes and reviews 90% of its team's code. The catch is how it checks the work.](https://thenewstack.io/anthropic-claude-code-verification/)
+  (Amanda Caswell, The New Stack) — verification evidence, verification integrity, and
+  escalation when checks are missing.
+- [How the Claude Code team thinks about verification](https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/)
+  (Anthropic) — evidence-driven verification and learning from missed cases.
+- [Finding bugs across the Python ecosystem with Claude and property-based testing](https://www.anthropic.com/research/property-based-testing)
+  (Anthropic) — agents proposing properties from code and documentation; inferred
+  properties still need validation.
+- [Building verification loops in Claude Code with skills](https://claude.com/resources/articles/building-verification-loops-in-claude-code-with-skills)
+  (Anthropic) — encoding repeatable checks as reusable skills, the model LeanSDD skills follow.
+- [About milestones](https://docs.github.com/en/issues/using-labels-and-milestones-to-track-work/about-milestones)
+  (GitHub Docs) and
+  [Milestones](https://docs.gitlab.com/user/project/milestones/) (GitLab Docs) — milestones
+  as external planning constructs that LeanSDD references rather than duplicates.
 
 ---
 

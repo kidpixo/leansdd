@@ -4,7 +4,7 @@ Applies to all agents (this file is symlinked to `CLAUDE.md` and
 `.github/copilot-instructions.md`). It defines **what** to do, not **how** —
 each agent model decides its own mechanism (skills, hooks, prompts, subagents).
 
-Spec version: 2
+Spec version: 3
 
 ## Source-of-truth hierarchy (no overlap)
 
