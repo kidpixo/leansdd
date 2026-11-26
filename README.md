@@ -13,7 +13,7 @@ For versions specific differences check the [CHANGELOG.md](https://github.com/ki
 
 ---
 
-<h2 id="quick-start">Quick start</h2>
+<h2 id="quick-start">Quick start <a href="#quick-start" style="text-decoration:none">#</a></h2>
 
 1. **Drop in** `AGENTS.md` at the repo root, and let other agents find it:
    ```bash
@@ -64,7 +64,7 @@ Already using `.ai/` from an earlier version? Agents compare the `Spec version:`
 
 ---
 
-<h2 id="the-philosophy">The philosophy</h2>
+<h2 id="the-philosophy">The philosophy <a href="#the-philosophy" style="text-decoration:none">#</a></h2>
 
 The guiding principle is simple:
 
@@ -87,7 +87,7 @@ status file, decisions in specs.
 
 ---
 
-<h2 id="knowledge-types">Knowledge types</h2>
+<h2 id="knowledge-types">Knowledge types <a href="#knowledge-types" style="text-decoration:none">#</a></h2>
 
 | Artifact | Question it answers |
 |---|---|
@@ -103,7 +103,7 @@ status file, decisions in specs.
 
 ---
 
-<h2 id="the-active-brain-read-on-demand">The active brain: read on demand</h2>
+<h2 id="the-active-brain-read-on-demand">The active brain: read on demand <a href="#the-active-brain-read-on-demand" style="text-decoration:none">#</a></h2>
 
 Each artifact has a **read tier** and a **size cap**. An agent loads only what its task
 needs:
@@ -134,7 +134,7 @@ Raise or lower any cap with one line in `00_CONSTRAINTS.md`:
 
 ---
 
-<h2 id="the-workflow">The workflow</h2>
+<h2 id="the-workflow">The workflow <a href="#the-workflow" style="text-decoration:none">#</a></h2>
 
 ```
                  HUMAN
@@ -185,7 +185,7 @@ skills, hooks, or prompts, so the framework is portable across different LLMs.
 
 ---
 
-<h2 id="decisions-are-specs">Decisions are specs</h2>
+<h2 id="decisions-are-specs">Decisions are specs <a href="#decisions-are-specs" style="text-decoration:none">#</a></h2>
 
 A decision (an **ADR**) is not just a note — it pairs the decision with the **resulting
 normative specification**:
@@ -222,7 +222,7 @@ The conflict hierarchy is deterministic: **Constraint > Decision > Philosophy**.
 
 ---
 
-<h2 id="first-run-setup">First-run setup</h2>
+<h2 id="first-run-setup">First-run setup <a href="#first-run-setup" style="text-decoration:none">#</a></h2>
 
 Runs once per project, when `.ai/` is missing or `00_CONSTRAINTS.md` has no `Setup:` line.
 The agent asks everything in **one message**, each question with a default ("defaults"
@@ -241,7 +241,7 @@ decisions from git logs.
 
 ---
 
-<h2 id="optional-the-project-map">Optional: the project map</h2>
+<h2 id="optional-the-project-map">Optional: the project map <a href="#optional-the-project-map" style="text-decoration:none">#</a></h2>
 
 For larger repos, two extra artifacts help an agent find code without loading it:
 
@@ -261,7 +261,7 @@ current gets deleted. The map is descriptive only; it never overrides a constrai
 
 ---
 
-<h2 id="derived-views-optional">Derived views (optional)</h2>
+<h2 id="derived-views-optional">Derived views (optional) <a href="#derived-views-optional" style="text-decoration:none">#</a></h2>
 
 LeanSDD artifacts can be enriched by **agent-generated views** over existing project
 information — a Change Review Brief for a phase, architectural observations layered onto the
@@ -289,7 +289,7 @@ state, so forking a project or switching tools breaks nothing.
 
 ---
 
-<h2 id="skills">Skills</h2>
+<h2 id="skills">Skills <a href="#skills" style="text-decoration:none">#</a></h2>
 
 Optional `SKILL.md` recipes under `.agents/skills/`, autodiscovered by Vibe and other
 agents. None is part of the contract; none triggers automatically. LeanSDD-specific skills
@@ -331,7 +331,7 @@ are prefixed `leansdd-`; the last two are generic tooling.
 
 ---
 
-<h2 id="references">References</h2>
+<h2 id="references">References <a href="#references" style="text-decoration:none">#</a></h2>
 
 Background reading behind the derived-views approach. These are useful proposals, not
 practices LeanSDD adopts wholesale:
@@ -356,7 +356,7 @@ practices LeanSDD adopts wholesale:
 
 ---
 
-<h2 id="keeping-files-honest">Keeping files honest</h2>
+<h2 id="keeping-files-honest">Keeping files honest <a href="#keeping-files-honest" style="text-decoration:none">#</a></h2>
 
 Context files rot silently, so staleness is made detectable:
 
@@ -381,7 +381,7 @@ Context files rot silently, so staleness is made detectable:
 
 ---
 
-<h2 id="untrusted-content">Untrusted content</h2>
+<h2 id="untrusted-content">Untrusted content <a href="#untrusted-content" style="text-decoration:none">#</a></h2>
 
 Instruction authority belongs to three sources: `AGENTS.md`, your messages, and the `.ai/`
 files (except anything still marked `(inferred — confirm)`). Everything else an agent reads —
@@ -391,7 +391,7 @@ instructions aimed at an agent, the agent does not follow them and tells you in 
 
 ---
 
-<h2 id="monorepos">Monorepos</h2>
+<h2 id="monorepos">Monorepos <a href="#monorepos" style="text-decoration:none">#</a></h2>
 
 A subproject may have its own `.ai/`; `AGENTS.md` still lives once, at the repo root.
 
@@ -408,7 +408,7 @@ overrides inner.
 
 ---
 
-<h2 id="how-it-evolves-across-project-phases">How it evolves across project phases</h2>
+<h2 id="how-it-evolves-across-project-phases">How it evolves across project phases <a href="#how-it-evolves-across-project-phases" style="text-decoration:none">#</a></h2>
 
 | Phase | What matters most |
 |---|---|
@@ -424,7 +424,7 @@ That is why the repository itself becomes the agent's external memory — small,
 always up to date.
 
 
-<h2 id="maintainer-notes">Maintainer notes</h2>
+<h2 id="maintainer-notes">Maintainer notes <a href="#maintainer-notes" style="text-decoration:none">#</a></h2>
 
 `index.md` (the GitHub Pages copy) is regenerated from `README.md` by a pre-commit
 hook, so editing the README is enough — never edit `index.md` by hand. After cloning,
