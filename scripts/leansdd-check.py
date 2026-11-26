@@ -89,6 +89,10 @@ def check_caps_and_stamps(ai, root, caps, ov, in_git):
         if not h:
             add("ERROR", name, "stamp has no '@ <hash>' (project is under git)")
             continue
+        if h == "(uncommitted)":
+            add("WARN", name,
+                "stamp verified against uncommitted state; re-stamp after committing")
+            continue
         ok, _ = git("cat-file", "-e", f"{h}^{{commit}}", cwd=root)
         if not ok:
             add("ERROR", name, f"stamp hash {h} not found in git")
@@ -247,6 +251,7 @@ def cmd_check(argv):
     global findings
     targets = [Path(a).resolve() for a in (argv or [".ai"])]
     for ai in targets:
+        mark = len(findings)
         if not ai.is_dir():
             add("ERROR", str(ai), "not a directory")
             continue
