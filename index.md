@@ -41,6 +41,9 @@ For versions specific differences check the [CHANGELOG.md](https://github.com/ki
    Each folder is a `SKILL.md` recipe for one contract step — session OPEN/CLOSE, ADR
    creation, setup, migration, the project map, verification, audits, and opt-in ADR
    mining for brownfield repos. They are conveniences, not part of the contract.
+   Generic (unprefixed) skills also live there: `semantic-commit-group` (local commits in
+   logical groups with semantic messages) and `semantic-changelog` (drafts CHANGELOG
+   entries from the resulting commits, following the file's existing convention).
 
 What lands where:
 
