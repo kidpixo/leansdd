@@ -17,7 +17,7 @@ For versions specific differences check the [CHANGELOG.md](https://github.com/ki
 
 ---
 
-## Quick start
+<h2 id="quick-start">Quick start</h2>
 
 1. **Drop in** `AGENTS.md` at the repo root, and let other agents find it:
    ```bash
@@ -68,7 +68,7 @@ Already using `.ai/` from an earlier version? Agents compare the `Spec version:`
 
 ---
 
-## The philosophy
+<h2 id="the-philosophy">The philosophy</h2>
 
 The guiding principle is simple:
 
@@ -91,7 +91,7 @@ status file, decisions in specs.
 
 ---
 
-## Knowledge types
+<h2 id="knowledge-types">Knowledge types</h2>
 
 | Artifact | Question it answers |
 |---|---|
@@ -107,7 +107,7 @@ status file, decisions in specs.
 
 ---
 
-## The active brain: read on demand
+<h2 id="the-active-brain-read-on-demand">The active brain: read on demand</h2>
 
 Each artifact has a **read tier** and a **size cap**. An agent loads only what its task
 needs:
@@ -138,7 +138,7 @@ Raise or lower any cap with one line in `00_CONSTRAINTS.md`:
 
 ---
 
-## The workflow
+<h2 id="the-workflow">The workflow</h2>
 
 ```
                  HUMAN
@@ -189,7 +189,7 @@ skills, hooks, or prompts, so the framework is portable across different LLMs.
 
 ---
 
-## Decisions are specs
+<h2 id="decisions-are-specs">Decisions are specs</h2>
 
 A decision (an **ADR**) is not just a note — it pairs the decision with the **resulting
 normative specification**:
@@ -226,7 +226,7 @@ The conflict hierarchy is deterministic: **Constraint > Decision > Philosophy**.
 
 ---
 
-## First-run setup
+<h2 id="first-run-setup">First-run setup</h2>
 
 Runs once per project, when `.ai/` is missing or `00_CONSTRAINTS.md` has no `Setup:` line.
 The agent asks everything in **one message**, each question with a default ("defaults"
@@ -245,7 +245,7 @@ decisions from git logs.
 
 ---
 
-## Optional: the project map
+<h2 id="optional-the-project-map">Optional: the project map</h2>
 
 For larger repos, two extra artifacts help an agent find code without loading it:
 
@@ -265,7 +265,7 @@ current gets deleted. The map is descriptive only; it never overrides a constrai
 
 ---
 
-## Derived views (optional)
+<h2 id="derived-views-optional">Derived views (optional)</h2>
 
 LeanSDD artifacts can be enriched by **agent-generated views** over existing project
 information — a Change Review Brief for a phase, architectural observations layered onto the
@@ -293,7 +293,83 @@ state, so forking a project or switching tools breaks nothing.
 
 ---
 
-## References
+<h2 id="skills">Skills</h2>
+
+Optional `SKILL.md` recipes under `.agents/skills/`, autodiscovered by Vibe and other
+agents. None is part of the contract; none triggers automatically. LeanSDD-specific skills
+are prefixed `leansdd-`; the last two are generic tooling.
+
+<h3 id="skills-leansdd-session">leansdd-session</h3>
+
+Implements the session OPEN/CLOSE steps: consistency check, commit-skimming freshness
+checks per stamp, spec-version mismatch surfacing, CLOSE status update and stamping.
+
+<h3 id="skills-leansdd-adr">leansdd-adr</h3>
+
+Creates an ADR file and its index row atomically (numbering via the checker), or
+supersedes/rejects an existing Active one.
+
+<h3 id="skills-leansdd-setup">leansdd-setup</h3>
+
+First-run setup: one batch of questions with defaults, bounded seed scan, writes `.ai/`.
+
+<h3 id="skills-leansdd-migrate">leansdd-migrate</h3>
+
+Applies a spec-version migration from the CHANGELOG after human approval; never silently.
+
+<h3 id="skills-leansdd-map">leansdd-map</h3>
+
+Creates, refreshes, or retires the optional project map (`01_STRUCTURE.md` + generated
+`SYMBOLS.txt`); code wins on any disagreement.
+
+<h3 id="skills-leansdd-verify">leansdd-verify</h3>
+
+Runs the Verification checks of the ADRs governing the current change and reports each
+honestly: pass / fail / unverified — never an unrun check as passing.
+
+<h3 id="skills-leansdd-audit">leansdd-audit</h3>
+
+Periodic hygiene report (rotting proposals, ghost scopes, roadmap drift, map health);
+report-only, never edits `.ai/` files.
+
+<h3 id="skills-leansdd-adr-mine">leansdd-adr-mine</h3>
+
+Opt-in reconstruction of candidate ADRs from a brownfield repo's bounded git history;
+highest hallucination risk in the framework, everything stays `Proposed`.
+
+<h3 id="skills-leansdd-map-enrich">leansdd-map-enrich</h3>
+
+Derived architectural view over the existing map: observed vs. intended vs. inferred
+structure, hotspots, inconsistencies; report-only, routes fixes through `leansdd-map`.
+
+<h3 id="skills-leansdd-brief">leansdd-brief</h3>
+
+Change Review Brief: a report-only projection over ADRs, git history, status, and roadmap
+for one phase, to focus human review.
+
+<h3 id="skills-leansdd-invariant">leansdd-invariant</h3>
+
+Proposes engineering invariants from recurring review corrections, incidents, or
+regressions; drafts `Proposed` constraints, human approves.
+
+<h3 id="skills-leansdd-distill">leansdd-distill</h3>
+
+Distils implementation decisions from conversations or working notes into `Proposed` ADRs;
+never converts an inferred detail into an Active decision.
+
+<h3 id="skills-semantic-commit-group">semantic-commit-group</h3>
+
+Commits changes locally (never pushes) in logical groups with semantic messages,
+convention-checked against the repo's history.
+
+<h3 id="skills-semantic-changelog">semantic-changelog</h3>
+
+Drafts CHANGELOG entries from a commit range, following the file's existing convention;
+human curates before anything is written, links footer opt-in.
+
+---
+
+<h2 id="references">References</h2>
 
 Background reading behind the derived-views approach. These are useful proposals, not
 practices LeanSDD adopts wholesale:
@@ -318,7 +394,7 @@ practices LeanSDD adopts wholesale:
 
 ---
 
-## Keeping files honest
+<h2 id="keeping-files-honest">Keeping files honest</h2>
 
 Context files rot silently, so staleness is made detectable:
 
@@ -343,7 +419,7 @@ Context files rot silently, so staleness is made detectable:
 
 ---
 
-## Untrusted content
+<h2 id="untrusted-content">Untrusted content</h2>
 
 Instruction authority belongs to three sources: `AGENTS.md`, your messages, and the `.ai/`
 files (except anything still marked `(inferred — confirm)`). Everything else an agent reads —
@@ -353,7 +429,7 @@ instructions aimed at an agent, the agent does not follow them and tells you in 
 
 ---
 
-## Monorepos
+<h2 id="monorepos">Monorepos</h2>
 
 A subproject may have its own `.ai/`; `AGENTS.md` still lives once, at the repo root.
 
@@ -370,7 +446,7 @@ overrides inner.
 
 ---
 
-## How it evolves across project phases
+<h2 id="how-it-evolves-across-project-phases">How it evolves across project phases</h2>
 
 | Phase | What matters most |
 |---|---|
@@ -386,7 +462,7 @@ That is why the repository itself becomes the agent's external memory — small,
 always up to date.
 
 
-## Maintainer notes
+<h2 id="maintainer-notes">Maintainer notes</h2>
 
 `index.md` (the GitHub Pages copy) is regenerated from `README.md` by a pre-commit
 hook, so editing the README is enough — never edit `index.md` by hand. After cloning,
