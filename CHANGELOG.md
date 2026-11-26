@@ -1,13 +1,25 @@
 # Changelog
 
+All notable changes to this project will be documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
+
 Spec versions are declared at the top of `AGENTS.md` (`Spec version: N`). A project records
 the version it was last migrated to in `.ai/00_CONSTRAINTS.md`. Agents flag a mismatch on
 OPEN and propose the migration; they never apply it silently.
 
-## Spec version 3
+## [v3] - 2026-11-23
 
-### What changed
+### Summary
+v3 adds an optional **derived views** layer: agent-generated projections over existing
+artifacts — change review briefs per phase, architectural views over the project map,
+distilled decision proposals — that are never sources of truth and never normative. It
+also fixes the delivery vocabulary: phases in `02_ROADMAP.md` are the framework's only
+delivery concept, equivalent to milestones in external systems, which are never parsed or
+depended on. No contract rules, templates, caps, or checker checks changed; nothing is
+mandatory that was optional in v2.
 
+### Added
 - **Derived views (optional):** agent-generated projections over existing artifacts —
   change review briefs, architectural views over the project map, distilled decision
   proposals. A derived view is never a source of truth, never mandatory, and never
@@ -24,18 +36,28 @@ OPEN and propose the migration; they never apply it silently.
   conveniences, not part of the contract, and none is triggered automatically.
 - **References:** a curated background-reading section in the README.
 
-No contract rules, templates, caps, or checker checks changed in v3; nothing is mandatory
-that was optional in v2.
+### Changed
+- `03_CURRENT_STATUS.md` cap raised from 60 to 120 lines (`improvement` commit).
+- `Spec version: 3` in `AGENTS.md`; README and index restate the framework as LSSD v3.
 
-### Migrating a version 2 project
+### Fixed
+- YAML formatting typo in the skill frontmatter (`bugfix` commit).
 
+### Migrating from v2
 Nothing to migrate. Optionally record `Spec version: 3` in `.ai/00_CONSTRAINTS.md` when
 convenient; every v2 project is already a valid v3 project.
 
-## Spec version 2
+## [v2] - 2026-10-31
 
-### What changed
+### Summary
+v2 is the largest rework of the framework: caps keyed to read frequency, stamps that carry
+a commit hash so staleness is detectable on OPEN, ADRs that gain a Scope and require
+Verification to become Active, an explicit untrusted-content rule, an optional project map,
+first-run setup, monorepo composition rules, and a zero-token consistency check with a
+family of optional skills implementing the contract steps. The install layout settles as
+`AGENTS.md` + `.ai/` + `.agents/skills/`.
 
+### Added
 - **Caps by read frequency:** status 60, constraints 120, roadmap 120, decision index 150,
   structure 200, philosophy 150. Caps are stated only in the `AGENTS.md` file table;
   per-project overrides go in `Cap overrides:`.
@@ -52,9 +74,27 @@ convenient; every v2 project is already a valid v3 project.
 - **First-run setup:** one batch of questions for new projects, answers written to `.ai/`.
 - **Monorepos:** nested `.ai/` folders; constraints and ADRs compose outer-over-inner.
 - **Optional `.ai/scripts/leansdd-check.py`:** zero-token consistency check.
+- **Optional skills:** `session`, `adr`, `setup`, `migrate`, `map`, `verify`, `audit`,
+  `adr-mine` under `.agents/skills/`.
+- **Site tooling:** a pre-commit hook regenerates `index.md` from the staged `README.md`,
+  replacing the manual sync workflow.
 
-### Migrating a version 1 project
+### Changed
+- **Install layout** (see Infrastructure below for the path it took): knowledge lives in
+  `.ai/`, skills in `.agents/skills/` (a standard project-scope skills directory agents
+  autodiscover), the check tool authored under `scripts/` in the upstream repo and
+  installed as `.ai/scripts/leansdd-check.py` in adopting projects. The framework's
+  footprint is two dot-directories plus one root file.
+- README rewritten for v2: quick start, first-run setup, "keeping files honest",
+  untrusted content, monorepos; CHANGELOG linked from it.
 
+### Infrastructure
+Commits around the v2 rework that record the layout search rather than framework behavior:
+`.ai/` renamed to `.agents/` and back, skills moved to `.agents/skills/`, the check script
+shuttled between `scripts/` and `.ai/scripts/` before settling, and the install layout
+declared explicitly.
+
+### Migrating from v1
 1. In `.ai/00_CONSTRAINTS.md`, add a `## Settings` block with `Setup: done YYYY-MM-DD` and
    `Spec version: 2` (see the template in `AGENTS.md`). Optionally add `Map threshold:`
    and `Cap overrides:`.
@@ -67,7 +107,22 @@ convenient; every v2 project is already a valid v3 project.
 5. Optional: copy `scripts/leansdd-check.py` from the upstream repo to
    `.ai/scripts/leansdd-check.py` and run it. Fix ERRORs; WARNs are advisory.
 
-## Spec version 1
+## [v1] - 2026-08-27
 
-Original release: `AGENTS.md`, `.ai/` knowledge files with tiers and caps, ADRs as specs,
-and the OPEN → DO → REPORT → CLOSE contract.
+### Summary
+v1 is the initial release: `AGENTS.md` as the single portable contract, `.ai/` knowledge
+files with read tiers and size caps, ADRs as decision-plus-spec records, and the
+OPEN → DO → REPORT → CLOSE session loop. The repository doubles as the framework's home
+page, served by Jekyll Pages.
+
+### Added
+- `AGENTS.md` — the generic, portable workflow spec (process, file structure, templates).
+- `.ai/` knowledge files with tiers and caps; decisions as ADRs with the
+  Context → Decision → Resulting Specification shape and the Proposed → Active lifecycle.
+- The OPEN → DO → REPORT → CLOSE session contract.
+- Jekyll site: theme specification, `_config.yml`, README front matter, `index.md` copy,
+  and a link to `AGENTS.md`; MIT license.
+
+[v3]: https://github.com/kidpixo/leansdd/compare/v2...v3
+[v2]: https://github.com/kidpixo/leansdd/compare/v1...v2
+[v1]: https://github.com/kidpixo/leansdd/releases/tag/v1
