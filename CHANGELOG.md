@@ -8,6 +8,36 @@ Spec versions are declared at the top of `AGENTS.md` (`Spec version: N`). A proj
 the version it was last migrated to in `.ai/00_CONSTRAINTS.md`. Agents flag a mismatch on
 OPEN and propose the migration; they never apply it silently.
 
+## [Unreleased]
+
+### Added
+- **Generic skills:** `semantic-commit-group` (local commits in logical groups with
+  semantic messages, never pushes) and `semantic-changelog` (drafts CHANGELOG entries
+  from a commit range, following the file's existing convention; human curates before
+  writing, links footer opt-in).
+- **README Skills section:** all skills listed with compact descriptions.
+- **GitHub Pages navigation:** visible `#` anchor after each header (click jumps and
+  copies the section URL) and a slide-out sidebar TOC with scroll-spy, injected
+  client-side by `assets/js/anchors.js` via a custom Jekyll layout — the markdown stays
+  pure and renderers are unaffected.
+
+### Changed
+- CHANGELOG restructured to Keep a Changelog format keyed by release tags, with a
+  summary paragraph per release.
+- README section headers are plain markdown again (portable auto-ids on GitHub and in
+  pandoc-based previews); the pre-commit hook now emits the custom layout when
+  regenerating `index.md`.
+
+### Fixed
+- **Checker:** duplicate `_Last updated` stamps are an ERROR, and the `stamp`
+  subcommand collapses them into one fresh stamp instead of rewriting the first match
+  and preserving the pair.
+- **Checker:** a stamp reading `@ (uncommitted)` now warns to re-stamp after committing
+  instead of failing with a misleading "hash not found" error.
+- **Checker:** findings are attributed to their `.ai` root, so monorepos with several
+  `.ai/` directories can tell which file each finding came from.
+- **Pre-commit hook:** regenerating `index.md` no longer reverts the page layout.
+
 ## [v3] - 2026-11-23
 
 ### Summary
@@ -123,6 +153,7 @@ page, served by Jekyll Pages.
 - Jekyll site: theme specification, `_config.yml`, README front matter, `index.md` copy,
   and a link to `AGENTS.md`; MIT license.
 
+[Unreleased]: https://github.com/kidpixo/leansdd/compare/v3...HEAD
 [v3]: https://github.com/kidpixo/leansdd/compare/v2...v3
 [v2]: https://github.com/kidpixo/leansdd/compare/v1...v2
 [v1]: https://github.com/kidpixo/leansdd/releases/tag/v1
