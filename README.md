@@ -295,73 +295,39 @@ Optional `SKILL.md` recipes under `.agents/skills/`, autodiscovered by Vibe and 
 agents. None is part of the contract; none triggers automatically. LeanSDD-specific skills
 are prefixed `leansdd-`; the last two are generic tooling.
 
-<h3 id="skills-leansdd-session">leansdd-session</h3>
-
-Implements the session OPEN/CLOSE steps: consistency check, commit-skimming freshness
-checks per stamp, spec-version mismatch surfacing, CLOSE status update and stamping.
-
-<h3 id="skills-leansdd-adr">leansdd-adr</h3>
-
-Creates an ADR file and its index row atomically (numbering via the checker), or
-supersedes/rejects an existing Active one.
-
-<h3 id="skills-leansdd-setup">leansdd-setup</h3>
-
-First-run setup: one batch of questions with defaults, bounded seed scan, writes `.ai/`.
-
-<h3 id="skills-leansdd-migrate">leansdd-migrate</h3>
-
-Applies a spec-version migration from the CHANGELOG after human approval; never silently.
-
-<h3 id="skills-leansdd-map">leansdd-map</h3>
-
-Creates, refreshes, or retires the optional project map (`01_STRUCTURE.md` + generated
-`SYMBOLS.txt`); code wins on any disagreement.
-
-<h3 id="skills-leansdd-verify">leansdd-verify</h3>
-
-Runs the Verification checks of the ADRs governing the current change and reports each
-honestly: pass / fail / unverified — never an unrun check as passing.
-
-<h3 id="skills-leansdd-audit">leansdd-audit</h3>
-
-Periodic hygiene report (rotting proposals, ghost scopes, roadmap drift, map health);
-report-only, never edits `.ai/` files.
-
-<h3 id="skills-leansdd-adr-mine">leansdd-adr-mine</h3>
-
-Opt-in reconstruction of candidate ADRs from a brownfield repo's bounded git history;
-highest hallucination risk in the framework, everything stays `Proposed`.
-
-<h3 id="skills-leansdd-map-enrich">leansdd-map-enrich</h3>
-
-Derived architectural view over the existing map: observed vs. intended vs. inferred
-structure, hotspots, inconsistencies; report-only, routes fixes through `leansdd-map`.
-
-<h3 id="skills-leansdd-brief">leansdd-brief</h3>
-
-Change Review Brief: a report-only projection over ADRs, git history, status, and roadmap
-for one phase, to focus human review.
-
-<h3 id="skills-leansdd-invariant">leansdd-invariant</h3>
-
-Proposes engineering invariants from recurring review corrections, incidents, or
-regressions; drafts `Proposed` constraints, human approves.
-
-<h3 id="skills-leansdd-distill">leansdd-distill</h3>
-
-Distils implementation decisions from conversations or working notes into `Proposed` ADRs;
-never converts an inferred detail into an Active decision.
-
-<h3 id="skills-semantic-commit-group">semantic-commit-group</h3>
-
-Commits changes locally (never pushes) in logical groups with semantic messages,
-convention-checked against the repo's history.
-
-<h3 id="skills-semantic-changelog">semantic-changelog</h3>
-
-Drafts CHANGELOG entries from a commit range, following the file's existing convention;
-human curates before anything is written, links footer opt-in.
+- *leansdd-session* : implements the session OPEN/CLOSE steps — consistency check,
+  commit-skimming freshness checks per stamp, spec-version mismatch surfacing, CLOSE
+  status update and stamping.
+- *leansdd-adr* : creates an ADR file and its index row atomically (numbering via the
+  checker), or supersedes/rejects an existing Active one.
+- *leansdd-setup* : first-run setup — one batch of questions with defaults, bounded seed
+  scan, writes `.ai/`.
+- *leansdd-migrate* : applies a spec-version migration from the CHANGELOG after human
+  approval; never silently.
+- *leansdd-map* : creates, refreshes, or retires the optional project map
+  (`01_STRUCTURE.md` + generated `SYMBOLS.txt`); code wins on any disagreement.
+- *leansdd-verify* : runs the Verification checks of the ADRs governing the current
+  change and reports each honestly — pass / fail / unverified, never an unrun check as
+  passing.
+- *leansdd-audit* : periodic hygiene report (rotting proposals, ghost scopes, roadmap
+  drift, map health); report-only, never edits `.ai/` files.
+- *leansdd-adr-mine* : opt-in reconstruction of candidate ADRs from a brownfield repo's
+  bounded git history; highest hallucination risk in the framework, everything stays
+  `Proposed`.
+- *leansdd-map-enrich* : derived architectural view over the existing map — observed vs.
+  intended vs. inferred structure, hotspots, inconsistencies; report-only, routes fixes
+  through `leansdd-map`.
+- *leansdd-brief* : Change Review Brief — a report-only projection over ADRs, git
+  history, status, and roadmap for one phase, to focus human review.
+- *leansdd-invariant* : proposes engineering invariants from recurring review
+  corrections, incidents, or regressions; drafts `Proposed` constraints, human approves.
+- *leansdd-distill* : distils implementation decisions from conversations or working
+  notes into `Proposed` ADRs; never converts an inferred detail into an Active decision.
+- *semantic-commit-group* : commits changes locally (never pushes) in logical groups with
+  semantic messages, convention-checked against the repo's history.
+- *semantic-changelog* : drafts CHANGELOG entries from a commit range, following the
+  file's existing convention; human curates before anything is written, links footer
+  opt-in.
 
 ---
 
