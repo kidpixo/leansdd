@@ -267,6 +267,15 @@ def cmd_check(argv):
         check_caps_and_stamps(ai, root, table_caps(agents_text), overrides(cons_text), in_git)
         check_decisions(ai)
         check_spec_version(agents_text, cons_text)
+        # attribute this target's findings to its .ai root (monorepos have several)
+        try:
+            label = ai.relative_to(Path.cwd())
+        except ValueError:
+            label = ai
+        findings[mark:] = [
+            (level, str(label) if where == str(ai) else f"{label}/{where}", msg)
+            for level, where, msg in findings[mark:]
+        ]
     for level, where, msg in sorted(findings):
         print(f"{level:5} {where}: {msg}")
     errors = sum(1 for f in findings if f[0] == "ERROR")
