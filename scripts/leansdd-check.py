@@ -16,7 +16,7 @@ from pathlib import Path
 
 PROPOSED_DAYS = 14
 STALE_COMMITS = 25
-STAMP = re.compile(r"_Last updated: (\d{4}-\d{2}-\d{2})(?: @ ([0-9a-f]{7,40}))?_")
+STAMP = re.compile(r"_Last updated: (\d{4}-\d{2}-\d{2})(?: @ ([0-9a-f]{7,40}|\(uncommitted\)))?_")
 findings = []
 
 
@@ -75,6 +75,10 @@ def check_caps_and_stamps(ai, root, caps, ov, in_git):
         if not stamps:
             add("ERROR", name, "missing stamp '_Last updated: YYYY-MM-DD @ <hash>_'")
             continue
+        if len(stamps) > 1:
+            add("ERROR", name,
+                f"{len(stamps)} stamps found, expected exactly 1 "
+                "(duplicate stamps hide which state was verified)")
         day, h = stamps[-1]
         try:
             datetime.strptime(day, "%Y-%m-%d")
@@ -172,16 +176,24 @@ def locate(ai_path):
 def stamp_file(path, root):
     """Refresh the trailing stamp with today's date and the current HEAD hash."""
     text = path.read_text()
-    m = STAMP.search(text)
     ok, h = git("rev-parse", "--short", "HEAD", cwd=root)
     new = f"_Last updated: {date.today().isoformat()} @ {h}_" if ok and h else \
           f"_Last updated: {date.today().isoformat()}_"
-    if not m:
+    stamps = list(STAMP.finditer(text))
+    if not stamps:
         text = text.rstrip("\n") + "\n\n" + new + "\n"
         print(f"stamped (no prior stamp): {path}")
-    else:
+    elif len(stamps) == 1:
+        m = stamps[0]
         text = text[:m.start()] + new + text[m.end():]
         print(f"stamped: {path}")
+    else:
+        # collapse duplicates: drop every stamp, keep one fresh stamp at the end
+        for m in reversed(stamps):
+            text = text[:m.start()] + text[m.end():]
+        text = re.sub(r"\n{3,}", "\n\n", text)
+        text = text.rstrip("\n") + "\n\n" + new + "\n"
+        print(f"stamped (collapsed {len(stamps)} duplicate stamps): {path}")
     path.write_text(text)
 
 
